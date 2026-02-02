@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - PSW Email Sender</title>
+    <link rel="stylesheet" href="notification.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+          "Ubuntu", "Cantarell", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .login-container {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 440px;
+        overflow: hidden;
+        animation: slideUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .login-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 48px 40px;
+        text-align: center;
+        position: relative;
+      }
+
+      .login-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=");
+        opacity: 0.5;
+      }
+
+      .login-logo {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      .login-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .login-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+
+      .login-body {
+        padding: 40px;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      .form-label {
+        display: block;
+        color: #2d3748;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 15px;
+        color: #2d3748;
+        transition: all 0.3s;
+        font-family: inherit;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #a0aec0;
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        margin-top: 8px;
+      }
+
+      .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .login-button:active {
+        transform: translateY(0);
+      }
+
+      .login-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .login-footer {
+        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        padding: 24px 40px;
+        text-align: center;
+      }
+
+      .login-footer-text {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      .login-footer-brand {
+        color: #2d3748;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .login-footer-copyright {
+        color: #a0aec0;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      /* Loading state */
+      .login-button.loading {
+        position: relative;
+        color: transparent;
+      }
+
+      .login-button.loading::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 50%;
+        left: 50%;
+        margin-left: -10px;
+        margin-top: -10px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .login-header {
+          padding: 36px 28px;
+        }
+
+        .login-body {
+          padding: 32px 28px;
+        }
+
+        .login-footer {
+          padding: 20px 28px;
+        }
+
+        .login-title {
+          font-size: 24px;
+        }
+
+        .login-logo {
+          width: 70px;
+          height: 70px;
+          font-size: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="login-logo">📧</div>
+        <h1 class="login-title">PSW Email Sender</h1>
+        <p class="login-subtitle">Padmanaba Social Week 2026</p>
+      </div>
+
+      <div class="login-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              class="form-input"
+              placeholder="Masukkan username"
+              required
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="Masukkan password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button type="submit" class="login-button" id="loginButton">
+            Login ke Dashboard
+          </button>
+        </form>
+      </div>
+
+      <div class="login-footer">
+        <p class="login-footer-text">Powered by</p>
+        <p class="login-footer-brand">📧 PSW Email Sender</p>
+        <p class="login-footer-copyright">© 2026 SMAN 3 Yogyakarta</p>
+      </div>
+    </div>
+
+    <script src="notification.js"></script>
+    <script>
+      // Check if already logged in
+      if (localStorage.getItem("token")) {
+        window.location.href = "/dashboard";
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      const loginButton = document.getElementById("loginButton");
+      const usernameInput = document.getElementById("username");
+      const passwordInput = document.getElementById("password");
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!username || !password) {
+          notify.warning("Username dan password harus diisi!");
+          return;
+        }
+
+        loginButton.disabled = true;
+        loginButton.classList.add("loading");
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          loginButton.disabled = false;
+          loginButton.classList.remove("loading");
+
+          if (data.success) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("username", data.admin.username);
+            localStorage.setItem("email", data.admin.email);
+
+            notify.success("Login berhasil! Redirecting...");
+
+            setTimeout(() => {
+              window.location.href = "/dashboard";
+            }, 1000);
+          } else {
+            notify.error(
+              data.error || "Login gagal! Periksa username dan password Anda.",
+            );
+            passwordInput.value = "";
+            passwordInput.focus();
+          }
+        } catch (error) {
+          loginButton.disabled = false;
+          loginButton.classList.remove("loading");
+          notify.error("Terjadi kesalahan saat login. Silakan coba lagi.");
+          console.error("Login error:", error);
+        }
+      });
+
+      // Auto focus username on load
+      window.addEventListener("load", () => {
+        usernameInput.focus();
+      });
+
+      // Enter key handler
+      usernameInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          passwordInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
